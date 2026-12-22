@@ -21,7 +21,7 @@ git --version
 ssh -V
 
 echo 'Python libraries:'
-python3 -c 'import dns.resolver, passlib.hash, regex; print("ok")'
+python3 -c 'import dns.resolver, regex; print("ok")'
 
 # Used for running Ansible against the host the container runs on.
 echo 'community.docker.nsenter connection plugin:'

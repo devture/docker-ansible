@@ -28,7 +28,6 @@ RUN apk add --no-cache \
 	make \
 	just \
 	py3-dnspython \
-	py3-passlib \
 	py3-regex
 
 # Since Ansible 2.21, forked workers lose the controlling terminal, so SSH cannot
