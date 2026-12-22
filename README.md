@@ -69,6 +69,13 @@ When invoking the `ansible-playbook` commands, ensure that:
 - *or* that you've set `ansible_connection=community.docker.nsenter` for each host that needs it in your Ansible `hosts` file
 
 
+## Password hashing
+
+Ansible's `password_hash` filter uses Alpine's native password hashing for MD5-crypt, SHA-256-crypt, SHA-512-crypt and bcrypt (`blowfish`). Ansible deprecated its Passlib backend in core 2.21 and has given no removal date for the fallback. See the [Ansible core 2.21 porting guide](https://docs.ansible.com/projects/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html#engine).
+
+The image no longer includes Passlib. If your scripts import `passlib` directly, install `py3-passlib` in a derived image. Migrate playbooks that rely on the fallback to a native scheme. Adding the package to a derived image also restores Passlib-only schemes for as long as Ansible retains the fallback.
+
+
 ## SSH host keys and passphrases
 
 Since Ansible 2.21, forked workers lose the controlling terminal, so SSH cannot prompt you (neither to confirm an unknown host key, nor for the passphrase of an SSH key).
