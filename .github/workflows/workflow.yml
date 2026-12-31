@@ -60,6 +60,13 @@ jobs:
             echo 'needed=true' >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Read image platforms
+        if: steps.build.outputs.needed == 'true'
+        id: platforms
+        run: |
+          platforms=$(cat platforms.txt)
+          echo "platforms=$platforms" >> "$GITHUB_OUTPUT"
+
       - name: Set up Docker Buildx
         if: steps.build.outputs.needed == 'true'
         uses: docker/setup-buildx-action@v4.4.1
@@ -104,7 +111,7 @@ jobs:
         if: steps.build.outputs.needed == 'true'
         uses: docker/build-push-action@v7.4.0
         with:
-          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          platforms: ${{ steps.platforms.outputs.platforms }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

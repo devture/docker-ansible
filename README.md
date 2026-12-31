@@ -15,9 +15,11 @@ docker build -t ghcr.io/devture/ansible:latest -f Dockerfile .
 
 ## Releases
 
+The image is built for `linux/amd64` and `linux/arm64`.
+
 Releases are tagged automatically as `<ansible version>-<release>` (e.g. `14.0.0-r0-0`), where `<ansible version>` is the exact version of Alpine's `ansible` package in the image.
 
-A push to `main` always refreshes the `latest` tag. It also creates a new release if the `Dockerfile` changed since the previous release of the same Ansible version. A weekly scheduled run releases new `ansible` packages that Alpine starts offering, and does nothing otherwise.
+A push to `main` always refreshes the `latest` tag. It also creates a new release if the `Dockerfile` or image platforms changed since the previous release of the same Ansible version. A weekly scheduled run releases new `ansible` packages that Alpine starts offering, and does nothing otherwise.
 
 Prefer a tagged release over `latest`, so that tools like [Renovate](https://docs.renovatebot.com/) can keep it up to date for you.
 

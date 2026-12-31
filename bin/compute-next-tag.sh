@@ -29,6 +29,7 @@ cd -- "$repository_path"
 # would only create churn for everyone consuming the image.
 image_defining_paths=(
 	'Dockerfile'
+	'platforms.txt'
 )
 
 tag_prefix="${version}-"

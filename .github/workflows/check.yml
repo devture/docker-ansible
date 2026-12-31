@@ -18,12 +18,18 @@ jobs:
         run: |
           version="$(bin/resolve-ansible-version.sh)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Read image platforms
+        id: platforms
+        run: |
+          platforms=$(cat platforms.txt)
+          echo "platforms=$platforms" >> "$GITHUB_OUTPUT"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4.4.1
       - name: Build for all platforms
         uses: docker/build-push-action@v7.4.0
         with:
-          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          platforms: ${{ steps.platforms.outputs.platforms }}
           push: false
           context: .
           file: ./Dockerfile
